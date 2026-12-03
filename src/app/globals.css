@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper-100 text-ink-900 font-sans antialiased selection:bg-signal-500 selection:text-white;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-ink-950;
+  }
+
+  /* Hide native number spinners so custom +/- stepper buttons look crisp */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+/* Subtle industrial drafting grid background for studio surfaces */
+.bg-drafting-grid {
+  background-image:
+    linear-gradient(to right, rgba(24, 27, 32, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 27, 32, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #ECE8DF;
+}
+::-webkit-scrollbar-thumb {
+  background: #C5BCAE;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8A92A0;
+}
+

@@ -5,11 +5,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
-  FileSpreadsheet,
-  Lock,
   Printer,
-  RefreshCw,
-  Sliders,
 } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { Division, GalleryItem, Product } from "@/lib/types";
@@ -64,15 +60,14 @@ export default function HomePage() {
               </div>
 
               <h1 className="mt-6 font-display text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                Configure, proof inside the lines, and ship{" "}
-                <span className="text-signal-500">press-ready files.</span>
+                Custom print, engineered to{" "}
+                <span className="text-signal-500">fit every millimeter.</span>
               </h1>
 
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-paper-300 sm:text-lg">
-                ForgePress combines a modern transactional storefront with a real server-side
-                print-file engine: dynamic mm sizing, instant volume pricing, constrained
-                web-to-print editing, versioned proof approval gates, and automated per-row CSV
-                variable-data output.
+                Configure exact dimensions and substrates across six specialist print divisions,
+                customize artwork safely inside printable lines, approve your live proof, and
+                reorder repeat runs in one click.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
@@ -102,7 +97,7 @@ export default function HomePage() {
                 <div>
                   <div className="font-mono text-2xl font-bold text-white sm:text-3xl">300 DPI</div>
                   <div className="mt-0.5 font-mono text-[11px] uppercase tracking-wider text-paper-400">
-                    Server PDF & PNG
+                    Press Quality
                   </div>
                 </div>
                 <div>
@@ -116,62 +111,70 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Technical Production Spec Card */}
+            {/* Tactile Real-Print Specimen Showcase Card (Customer-friendly Shopify-grade Hero) */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-forest-800 bg-forest-900/75 p-6 shadow-elevated backdrop-blur">
+              <div className="rounded-2xl border border-forest-800 bg-forest-900/75 p-5 shadow-elevated backdrop-blur sm:p-6">
                 <div className="flex items-center justify-between border-b border-forest-800 pb-3">
-                  <span className="font-mono text-xs font-semibold uppercase tracking-widest text-paper-300">
-                    PRODUCTION PIPELINE SPEC
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-paper-300">
+                    POPULAR PRINT RUNS
                   </span>
-                  <span className="rounded bg-signal-500/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-orange-300">
-                    SERVER-SIDE ENGINE
+                  <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
+                    INSTANT PRICING
                   </span>
                 </div>
 
-                <ul className="mt-4 space-y-3.5 text-sm">
-                  <li className="flex items-start gap-3">
-                    <Sliders className="mt-0.5 h-4 w-4 shrink-0 text-signal-500" />
-                    <div>
-                      <div className="font-semibold text-white">Parameter-Driven Products</div>
-                      <p className="text-xs text-paper-400">
-                        Dynamic mm dimensions, substrates & auto volume breaks — zero SKU bloat.
-                      </p>
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <Lock className="mt-0.5 h-4 w-4 shrink-0 text-signal-500" />
-                    <div>
-                      <div className="font-semibold text-white">Versioned Proofs & Approval Gate</div>
-                      <p className="text-xs text-paper-400">
-                        Immutable v1/v2 audit logs. Print files unlock only after customer approval.
-                      </p>
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <FileSpreadsheet className="mt-0.5 h-4 w-4 shrink-0 text-signal-500" />
-                    <div>
-                      <div className="font-semibold text-white">CSV Variable-Data Merge</div>
-                      <p className="text-xs text-paper-400">
-                        One 300 DPI file per row with shrink-to-fit tracking & min/max font limits.
-                      </p>
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <RefreshCw className="mt-0.5 h-4 w-4 shrink-0 text-signal-500" />
-                    <div>
-                      <div className="font-semibold text-white">Saved Designs & 1-Click Reorder</div>
-                      <p className="text-xs text-paper-400">
-                        Approved artwork stays linked to your account for instant repeat orders.
-                      </p>
-                    </div>
-                  </li>
-                </ul>
+                <div className="mt-4 space-y-3">
+                  {[
+                    {
+                      title: "Marathon Tyvek Race Bibs",
+                      spec: "210 × 150mm · Waterproof 105gsm · Bulk CSV names",
+                      badge: "RACE NUMBERS",
+                      accent: "#D9532F",
+                      href: "/configure/tyvek-race-bibs",
+                    },
+                    {
+                      title: "Die-Cut Waterproof Labels",
+                      spec: "Custom mm sizing · Matte, Gloss & Silver Foil",
+                      badge: "LABELS & STICKERS",
+                      accent: "#2F584D",
+                      href: "/configure/custom-vinyl-labels",
+                    },
+                    {
+                      title: "Enduro MTB Number Boards",
+                      spec: "190 × 175mm · Rigid 0.7mm Polyprop · Pre-punched",
+                      badge: "MTB BOARDS",
+                      accent: "#C8923B",
+                      href: "/configure/mtb-handlebar-plate",
+                    },
+                  ].map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="group flex items-center justify-between gap-3 rounded-xl border border-forest-800 bg-forest-950/75 p-3.5 transition hover:border-signal-500 hover:bg-forest-950"
+                    >
+                      <div className="flex items-start gap-3">
+                        <span
+                          className="mt-1 h-8 w-1.5 shrink-0 rounded-full"
+                          style={{ backgroundColor: item.accent }}
+                        />
+                        <div>
+                          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-paper-400">
+                            {item.badge}
+                          </span>
+                          <div className="font-display text-sm font-bold text-white group-hover:text-signal-500">
+                            {item.title}
+                          </div>
+                          <div className="mt-0.5 text-xs text-paper-400">{item.spec}</div>
+                        </div>
+                      </div>
+                      <ArrowRight className="h-4 w-4 shrink-0 text-paper-400 transition group-hover:translate-x-0.5 group-hover:text-signal-500" />
+                    </Link>
+                  ))}
+                </div>
 
-                <div className="mt-5 rounded-lg border border-forest-800 bg-forest-950/90 p-3 font-mono text-[11px] text-paper-300">
-                  <div className="text-paper-400">OUTPUT DIRECTORY CONVENTION</div>
-                  <div className="mt-1 truncate text-emerald-300">
-                    FP-2026-1001_tyvek-race-bibs_2026-12-02_Output/
-                  </div>
+                <div className="mt-4 flex items-center justify-between border-t border-forest-800 pt-3.5 font-mono text-[11px] text-paper-400">
+                  <span>Volume breaks from 100+ units</span>
+                  <span className="text-paper-200">2–5 day dispatch</span>
                 </div>
               </div>
             </div>

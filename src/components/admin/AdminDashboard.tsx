@@ -7,6 +7,7 @@ import {
   Archive,
   BarChart3,
   CheckCircle2,
+  ChevronDown,
   Download,
   FileArchive,
   FileSpreadsheet,
@@ -529,7 +530,7 @@ export function AdminDashboard() {
                     setArchiveOnly(!archiveOnly);
                     setStatusFilter("ALL");
                   }}
-                  className={`ml-auto inline-flex items-center gap-1 rounded-md px-3 py-1.5 font-mono text-xs font-semibold ${
+                  className={`inline-flex items-center gap-1 rounded-md px-3 py-1.5 font-mono text-xs font-semibold sm:ml-auto ${
                     archiveOnly
                       ? "bg-ink-900 text-white"
                       : "border border-paper-300 bg-white text-ink-700"
@@ -542,38 +543,39 @@ export function AdminDashboard() {
 
               <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                 <div className="relative">
-                  <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-ink-400" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search Order #, Customer, Product..."
-                    className="w-full rounded-lg border border-paper-300 bg-white py-2 pl-9 pr-3 text-xs"
+                    className="h-10 w-full rounded-lg border border-paper-300 bg-white pl-9 pr-3 text-xs focus:border-signal-500 focus:outline-none"
                   />
                 </div>
 
-                <div className="relative flex items-center gap-1.5">
-                  <Filter className="h-4 w-4 shrink-0 text-ink-400" />
+                <div className="relative">
+                  <Filter className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-400" />
                   <select
                     value={divisionFilter}
                     onChange={(e) => setDivisionFilter(e.target.value)}
-                    className="w-full rounded-lg border border-paper-300 bg-white px-2.5 py-2 text-xs"
+                    className="h-10 w-full appearance-none rounded-lg border border-paper-300 bg-white pl-9 pr-9 text-xs font-medium text-ink-900 focus:border-signal-500 focus:outline-none"
                   >
                     <option value="all">All 6 Divisions</option>
-                    <option value="labels-stickers">Labels & Stickers</option>
-                    <option value="race-event-numbers">Race & Event Numbers</option>
+                    <option value="labels-stickers">Labels &amp; Stickers</option>
+                    <option value="race-event-numbers">Race &amp; Event Numbers</option>
                     <option value="mtb-boards">MTB Boards</option>
                     <option value="stamps">Stamps</option>
                     <option value="trophies">Trophies</option>
                     <option value="laser-cut-work">Laser-Cut Work</option>
                   </select>
+                  <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
                 </div>
 
                 <input
                   type="date"
                   value={dateFrom}
                   onChange={(e) => setDateFrom(e.target.value)}
-                  className="rounded-lg border border-paper-300 bg-white px-3 py-2 font-mono text-xs"
+                  className="h-10 w-full rounded-lg border border-paper-300 bg-white px-3 font-mono text-xs focus:border-signal-500 focus:outline-none"
                   title="Date from"
                 />
 
@@ -581,25 +583,100 @@ export function AdminDashboard() {
                   type="date"
                   value={dateTo}
                   onChange={(e) => setDateTo(e.target.value)}
-                  className="rounded-lg border border-paper-300 bg-white px-3 py-2 font-mono text-xs"
+                  className="h-10 w-full rounded-lg border border-paper-300 bg-white px-3 font-mono text-xs focus:border-signal-500 focus:outline-none"
                   title="Date to"
                 />
               </div>
             </div>
 
-            {/* Searchable Job Database Table */}
-            <div className="overflow-hidden rounded-2xl border border-paper-300 bg-paper-50 shadow-card">
+            {/* Mobile Card Queue (< md) — Zero horizontal clipping on phones */}
+            <div className="space-y-3 md:hidden">
+              {orders.length === 0 ? (
+                <div className="rounded-2xl border border-paper-300 bg-paper-50 p-8 text-center text-xs text-ink-500">
+                  No jobs match the current filters.
+                </div>
+              ) : (
+                orders.map((order) => {
+                  const fileCount = order.production_files?.length || 0;
+                  return (
+                    <div
+                      key={order.id}
+                      className="rounded-2xl border border-paper-300 bg-paper-50 p-4 shadow-card"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <div className="font-mono text-sm font-bold text-ink-950">
+                            {order.order_number}
+                          </div>
+                          <div className="font-mono text-[10px] text-ink-500">
+                            {order.created_at.slice(0, 10)}
+                          </div>
+                        </div>
+                        <span className="rounded-full bg-forest-100 px-2.5 py-0.5 font-mono text-[10px] font-bold text-forest-900">
+                          {order.status}
+                        </span>
+                      </div>
+
+                      <div className="mt-2.5">
+                        <div className="font-display text-sm font-bold text-ink-950">
+                          {order.product_name}
+                        </div>
+                        <div className="mt-0.5 font-mono text-[11px] text-ink-600">
+                          {order.configuration.widthMm}×{order.configuration.heightMm}mm ·{" "}
+                          {order.configuration.quantity} units
+                          {order.has_csv_merge ? ` · CSV (${order.csv_row_count})` : ""}
+                        </div>
+                        <div className="mt-1 text-xs text-ink-600">
+                          {order.profiles?.full_name || "Customer"}{" "}
+                          <span className="font-mono text-[10px] text-ink-500">
+                            ({order.profiles?.email})
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-paper-200 pt-3">
+                        {order.production_files_unlocked ? (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-900">
+                            <Unlock className="h-3 w-3" /> UNLOCKED · v
+                            {order.approved_proof_version} ({fileCount})
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 font-mono text-[10px] font-bold text-amber-900">
+                            <Lock className="h-3 w-3" /> LOCKED · v
+                            {order.current_proof_version}
+                          </span>
+                        )}
+                        <span className="font-mono text-sm font-bold text-ink-950">
+                          {formatMoney(order.total_inc_vat)}
+                        </span>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => inspectOrder(order.id)}
+                        className="mt-3 w-full rounded-lg bg-forest-900 py-2.5 text-xs font-semibold text-white transition hover:bg-signal-500"
+                      >
+                        {busyKey === `inspect-${order.id}` ? "Opening Job..." : "Run Job & Files →"}
+                      </button>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+
+            {/* Desktop Searchable Job Database Table (md+) */}
+            <div className="hidden overflow-hidden rounded-2xl border border-paper-300 bg-paper-50 shadow-card md:block">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead className="border-b border-paper-300 bg-paper-200/80 font-mono text-[10px] uppercase text-ink-600">
                     <tr>
-                      <th className="px-4 py-3">Order / Date</th>
+                      <th className="whitespace-nowrap px-4 py-3">Order / Date</th>
                       <th className="px-4 py-3">Customer</th>
-                      <th className="px-4 py-3">Product & Specs</th>
-                      <th className="px-4 py-3">Pipeline Stage</th>
-                      <th className="px-4 py-3">Production Gate</th>
-                      <th className="px-4 py-3">Total (inc VAT)</th>
-                      <th className="px-4 py-3 text-right">Action</th>
+                      <th className="px-4 py-3">Product &amp; Specs</th>
+                      <th className="whitespace-nowrap px-4 py-3">Pipeline Stage</th>
+                      <th className="whitespace-nowrap px-4 py-3">Production Gate</th>
+                      <th className="whitespace-nowrap px-4 py-3">Total (inc VAT)</th>
+                      <th className="whitespace-nowrap px-4 py-3 text-right">Action</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-paper-200">
@@ -607,7 +684,7 @@ export function AdminDashboard() {
                       const fileCount = order.production_files?.length || 0;
                       return (
                         <tr key={order.id} className="hover:bg-paper-100/70">
-                          <td className="px-4 py-3">
+                          <td className="whitespace-nowrap px-4 py-3">
                             <div className="font-mono font-bold text-ink-950">
                               {order.order_number}
                             </div>
@@ -631,12 +708,12 @@ export function AdminDashboard() {
                               {order.has_csv_merge ? ` · CSV(${order.csv_row_count})` : ""}
                             </div>
                           </td>
-                          <td className="px-4 py-3">
+                          <td className="whitespace-nowrap px-4 py-3">
                             <span className="rounded-full bg-forest-100 px-2.5 py-0.5 font-mono text-[10px] font-bold text-forest-900">
                               {order.status}
                             </span>
                           </td>
-                          <td className="px-4 py-3">
+                          <td className="whitespace-nowrap px-4 py-3">
                             {order.production_files_unlocked ? (
                               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-900">
                                 <Unlock className="h-3 w-3" /> UNLOCKED · v
@@ -649,10 +726,10 @@ export function AdminDashboard() {
                               </span>
                             )}
                           </td>
-                          <td className="px-4 py-3 font-mono font-bold text-ink-950">
+                          <td className="whitespace-nowrap px-4 py-3 font-mono font-bold text-ink-950">
                             {formatMoney(order.total_inc_vat)}
                           </td>
-                          <td className="px-4 py-3 text-right">
+                          <td className="whitespace-nowrap px-4 py-3 text-right">
                             <button
                               type="button"
                               onClick={() => inspectOrder(order.id)}

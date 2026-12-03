@@ -541,37 +541,47 @@ export function AdminDashboard() {
                 </button>
               </div>
 
-              <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="relative">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search Order #, Customer, Product..."
-                    className="h-10 w-full rounded-lg border border-paper-300 bg-white pl-9 pr-3 text-xs focus:border-signal-500 focus:outline-none"
-                  />
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div>
+                  <label className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-500">
+                    Search Jobs
+                  </label>
+                  <div className="relative">
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Order #, Customer, Product..."
+                      className="h-10 w-full rounded-lg border border-paper-300 bg-white pl-9 pr-3 text-xs text-ink-900 focus:border-signal-500 focus:outline-none"
+                    />
+                  </div>
                 </div>
 
-                <div className="relative">
-                  <Filter className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-400" />
-                  <select
-                    value={divisionFilter}
-                    onChange={(e) => setDivisionFilter(e.target.value)}
-                    className="h-10 w-full appearance-none rounded-lg border border-paper-300 bg-white pl-9 pr-9 text-xs font-medium text-ink-900 focus:border-signal-500 focus:outline-none"
-                  >
-                    <option value="all">All 6 Divisions</option>
-                    <option value="labels-stickers">Labels &amp; Stickers</option>
-                    <option value="race-event-numbers">Race &amp; Event Numbers</option>
-                    <option value="mtb-boards">MTB Boards</option>
-                    <option value="stamps">Stamps</option>
-                    <option value="trophies">Trophies</option>
-                    <option value="laser-cut-work">Laser-Cut Work</option>
-                  </select>
-                  <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
+                <div>
+                  <label className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-500">
+                    Print Division
+                  </label>
+                  <div className="relative">
+                    <Filter className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-400" />
+                    <select
+                      value={divisionFilter}
+                      onChange={(e) => setDivisionFilter(e.target.value)}
+                      className="h-10 w-full appearance-none rounded-lg border border-paper-300 bg-white pl-9 pr-9 text-xs font-medium text-ink-900 focus:border-signal-500 focus:outline-none"
+                    >
+                      <option value="all">All 6 Divisions</option>
+                      <option value="labels-stickers">Labels &amp; Stickers</option>
+                      <option value="race-event-numbers">Race &amp; Event Numbers</option>
+                      <option value="mtb-boards">MTB Boards</option>
+                      <option value="stamps">Stamps</option>
+                      <option value="trophies">Trophies</option>
+                      <option value="laser-cut-work">Laser-Cut Work</option>
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5 sm:col-span-2 lg:col-span-2">
+                <div className="grid grid-cols-2 gap-3 sm:col-span-2">
                   <div>
                     <label className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-500">
                       From Date

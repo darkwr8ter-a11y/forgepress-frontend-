@@ -571,21 +571,30 @@ export function AdminDashboard() {
                   <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
                 </div>
 
-                <input
-                  type="date"
-                  value={dateFrom}
-                  onChange={(e) => setDateFrom(e.target.value)}
-                  className="h-10 w-full rounded-lg border border-paper-300 bg-white px-3 font-mono text-xs focus:border-signal-500 focus:outline-none"
-                  title="Date from"
-                />
-
-                <input
-                  type="date"
-                  value={dateTo}
-                  onChange={(e) => setDateTo(e.target.value)}
-                  className="h-10 w-full rounded-lg border border-paper-300 bg-white px-3 font-mono text-xs focus:border-signal-500 focus:outline-none"
-                  title="Date to"
-                />
+                <div className="grid grid-cols-2 gap-2.5 sm:col-span-2 lg:col-span-2">
+                  <div>
+                    <label className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-500">
+                      From Date
+                    </label>
+                    <input
+                      type="date"
+                      value={dateFrom}
+                      onChange={(e) => setDateFrom(e.target.value)}
+                      className="h-10 w-full rounded-lg border border-paper-300 bg-white px-2.5 font-mono text-xs text-ink-900 focus:border-signal-500 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-500">
+                      To Date
+                    </label>
+                    <input
+                      type="date"
+                      value={dateTo}
+                      onChange={(e) => setDateTo(e.target.value)}
+                      className="h-10 w-full rounded-lg border border-paper-300 bg-white px-2.5 font-mono text-xs text-ink-900 focus:border-signal-500 focus:outline-none"
+                    />
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -875,9 +884,11 @@ export function AdminDashboard() {
                   </span>
                 </div>
 
-                <div className="mt-4 grid grid-cols-3 gap-2.5 text-xs">
+                <div className="mt-4 grid grid-cols-1 gap-3 text-xs sm:grid-cols-3">
                   <div>
-                    <label className="font-mono text-[10px] text-ink-500">Setup Fee (£)</label>
+                    <label className="mb-1 block font-mono text-[10px] font-semibold uppercase text-ink-500">
+                      Setup Fee (£)
+                    </label>
                     <input
                       type="number"
                       step="0.5"
@@ -885,11 +896,13 @@ export function AdminDashboard() {
                       onBlur={(e) =>
                         handleUpdateProduct(prod, { base_setup_fee: Number(e.target.value) })
                       }
-                      className="mt-1 w-full rounded border border-paper-300 bg-white px-2 py-1 font-mono"
+                      className="h-9 w-full rounded-lg border border-paper-300 bg-white px-3 font-mono text-xs font-semibold text-ink-950 focus:border-signal-500 focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="font-mono text-[10px] text-ink-500">Unit Rate (£)</label>
+                    <label className="mb-1 block font-mono text-[10px] font-semibold uppercase text-ink-500">
+                      Unit Rate (£)
+                    </label>
                     <input
                       type="number"
                       step="0.01"
@@ -897,11 +910,13 @@ export function AdminDashboard() {
                       onBlur={(e) =>
                         handleUpdateProduct(prod, { base_unit_rate: Number(e.target.value) })
                       }
-                      className="mt-1 w-full rounded border border-paper-300 bg-white px-2 py-1 font-mono"
+                      className="h-9 w-full rounded-lg border border-paper-300 bg-white px-3 font-mono text-xs font-semibold text-ink-950 focus:border-signal-500 focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="font-mono text-[10px] text-ink-500">Bleed (mm)</label>
+                    <label className="mb-1 block font-mono text-[10px] font-semibold uppercase text-ink-500">
+                      Bleed (mm)
+                    </label>
                     <input
                       type="number"
                       step="0.5"
@@ -909,7 +924,7 @@ export function AdminDashboard() {
                       onBlur={(e) =>
                         handleUpdateProduct(prod, { bleed_mm: Number(e.target.value) })
                       }
-                      className="mt-1 w-full rounded border border-paper-300 bg-white px-2 py-1 font-mono"
+                      className="h-9 w-full rounded-lg border border-paper-300 bg-white px-3 font-mono text-xs font-semibold text-ink-950 focus:border-signal-500 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -935,105 +950,179 @@ export function AdminDashboard() {
             ))}
           </div>
         ) : activeTab === "users" ? (
-          /* User Management (§03, §15) */
-          <div className="overflow-hidden rounded-2xl border border-paper-300 bg-paper-50 shadow-card">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="border-b border-paper-300 bg-paper-200/80 font-mono text-[10px] uppercase text-ink-600">
-                  <tr>
-                    <th className="px-4 py-3">User</th>
-                    <th className="px-4 py-3">Company</th>
-                    <th className="px-4 py-3">Role</th>
-                    <th className="px-4 py-3">Orders</th>
-                    <th className="px-4 py-3">Paid Spend</th>
-                    <th className="px-4 py-3 text-right">Role Action</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-paper-200">
-                  {users.map((u) => (
-                    <tr key={u.id}>
-                      <td className="px-4 py-3">
-                        <div className="font-semibold text-ink-950">{u.full_name || "—"}</div>
-                        <div className="font-mono text-[10px] text-ink-500">{u.email}</div>
-                      </td>
-                      <td className="px-4 py-3 text-ink-700">{u.company_name || "—"}</td>
-                      <td className="px-4 py-3">
-                        <span
-                          className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold ${
-                            u.role === "admin"
-                              ? "bg-signal-100 text-signal-700"
-                              : "bg-forest-100 text-forest-900"
-                          }`}
-                        >
-                          {u.role.toUpperCase()}
-                        </span>
-                      </td>
-                      <td className="px-4 py-3 font-mono">{u.order_count}</td>
-                      <td className="px-4 py-3 font-mono font-semibold">
-                        {formatMoney(u.total_spend)}
-                      </td>
-                      <td className="px-4 py-3 text-right">
-                        <button
-                          type="button"
-                          disabled={u.id === user.id || busyKey === `role-${u.id}`}
-                          onClick={() => handleToggleUserRole(u)}
-                          className="rounded-md border border-paper-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-ink-800 hover:border-signal-500 disabled:opacity-40"
-                        >
-                          {u.role === "admin" ? "Demote to Customer" : "Promote to Admin"}
-                        </button>
-                      </td>
+          /* User Management (§03, §15) — Mobile Cards + Desktop Table */
+          <div>
+            <div className="space-y-3 md:hidden">
+              {users.map((u) => (
+                <div
+                  key={u.id}
+                  className="rounded-2xl border border-paper-300 bg-paper-50 p-4 shadow-card"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="font-semibold text-ink-950">{u.full_name || "—"}</div>
+                      <div className="truncate font-mono text-[11px] text-ink-500">{u.email}</div>
+                      {u.company_name && (
+                        <div className="mt-0.5 text-xs text-ink-600">{u.company_name}</div>
+                      )}
+                    </div>
+                    <span
+                      className={`shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold ${
+                        u.role === "admin"
+                          ? "bg-signal-100 text-signal-700"
+                          : "bg-forest-100 text-forest-900"
+                      }`}
+                    >
+                      {u.role.toUpperCase()}
+                    </span>
+                  </div>
+                  <div className="mt-3 flex items-center justify-between border-t border-paper-200 pt-3 font-mono text-xs">
+                    <span className="text-ink-600">{u.order_count} orders</span>
+                    <span className="font-bold text-ink-950">{formatMoney(u.total_spend)}</span>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={u.id === user.id || busyKey === `role-${u.id}`}
+                    onClick={() => handleToggleUserRole(u)}
+                    className="mt-3 w-full rounded-lg border border-paper-300 bg-white py-2 text-xs font-semibold text-ink-800 hover:border-signal-500 disabled:opacity-40"
+                  >
+                    {u.role === "admin" ? "Demote to Customer" : "Promote to Admin"}
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            <div className="hidden overflow-hidden rounded-2xl border border-paper-300 bg-paper-50 shadow-card md:block">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="border-b border-paper-300 bg-paper-200/80 font-mono text-[10px] uppercase text-ink-600">
+                    <tr>
+                      <th className="px-4 py-3">User</th>
+                      <th className="px-4 py-3">Company</th>
+                      <th className="px-4 py-3">Role</th>
+                      <th className="px-4 py-3">Orders</th>
+                      <th className="px-4 py-3">Paid Spend</th>
+                      <th className="px-4 py-3 text-right">Role Action</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-paper-200">
+                    {users.map((u) => (
+                      <tr key={u.id}>
+                        <td className="px-4 py-3">
+                          <div className="font-semibold text-ink-950">{u.full_name || "—"}</div>
+                          <div className="font-mono text-[10px] text-ink-500">{u.email}</div>
+                        </td>
+                        <td className="px-4 py-3 text-ink-700">{u.company_name || "—"}</td>
+                        <td className="px-4 py-3">
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold ${
+                              u.role === "admin"
+                                ? "bg-signal-100 text-signal-700"
+                                : "bg-forest-100 text-forest-900"
+                            }`}
+                          >
+                            {u.role.toUpperCase()}
+                          </span>
+                        </td>
+                        <td className="px-4 py-3 font-mono">{u.order_count}</td>
+                        <td className="px-4 py-3 font-mono font-semibold">
+                          {formatMoney(u.total_spend)}
+                        </td>
+                        <td className="px-4 py-3 text-right">
+                          <button
+                            type="button"
+                            disabled={u.id === user.id || busyKey === `role-${u.id}`}
+                            onClick={() => handleToggleUserRole(u)}
+                            className="rounded-md border border-paper-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-ink-800 hover:border-signal-500 disabled:opacity-40"
+                          >
+                            {u.role === "admin" ? "Demote to Customer" : "Promote to Admin"}
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         ) : (
-          /* Email Notification Audit Logs (§13) */
-          <div className="overflow-hidden rounded-2xl border border-paper-300 bg-paper-50 shadow-card">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="border-b border-paper-300 bg-paper-200/80 font-mono text-[10px] uppercase text-ink-600">
-                  <tr>
-                    <th className="px-4 py-3">Timestamp</th>
-                    <th className="px-4 py-3">Event</th>
-                    <th className="px-4 py-3">Recipient</th>
-                    <th className="px-4 py-3">Subject</th>
-                    <th className="px-4 py-3">Delivery</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-paper-200">
-                  {emailLogs.map((log) => (
-                    <tr key={log.id}>
-                      <td className="px-4 py-3 font-mono text-[10px] text-ink-500">
-                        {new Date(log.created_at).toLocaleString()}
-                      </td>
-                      <td className="px-4 py-3 font-mono text-[10px] font-bold text-forest-900">
+          /* Email Notification Audit Logs (§13) — Mobile Cards + Desktop Table */
+          <div>
+            <div className="space-y-3 md:hidden">
+              {emailLogs.length === 0 ? (
+                <div className="rounded-2xl border border-paper-300 bg-paper-50 p-8 text-center text-xs text-ink-500">
+                  No email events dispatched yet.
+                </div>
+              ) : (
+                emailLogs.map((log) => (
+                  <div
+                    key={log.id}
+                    className="rounded-2xl border border-paper-300 bg-paper-50 p-4 shadow-card"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-[10px] font-bold text-forest-900">
                         {log.event_type}
-                      </td>
-                      <td className="px-4 py-3 font-mono text-[11px]">{log.recipient_email}</td>
-                      <td className="px-4 py-3">
-                        <div className="font-semibold text-ink-900">{log.subject}</div>
-                        <div className="max-w-md truncate text-[11px] text-ink-500">
-                          {log.body_preview}
-                        </div>
-                      </td>
-                      <td className="px-4 py-3">
-                        <span className="rounded bg-paper-200 px-2 py-0.5 font-mono text-[10px] font-semibold text-ink-800">
-                          {log.status.toUpperCase()} ({log.provider})
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                  {emailLogs.length === 0 && (
+                      </span>
+                      <span className="rounded bg-paper-200 px-2 py-0.5 font-mono text-[10px] font-semibold text-ink-800">
+                        {log.status.toUpperCase()}
+                      </span>
+                    </div>
+                    <div className="mt-1.5 text-xs font-semibold text-ink-950">{log.subject}</div>
+                    <p className="mt-1 text-[11px] text-ink-600">{log.body_preview}</p>
+                    <div className="mt-2.5 flex items-center justify-between border-t border-paper-200 pt-2 font-mono text-[10px] text-ink-500">
+                      <span className="truncate">{log.recipient_email}</span>
+                      <span className="shrink-0">{new Date(log.created_at).toLocaleDateString()}</span>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <div className="hidden overflow-hidden rounded-2xl border border-paper-300 bg-paper-50 shadow-card md:block">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="border-b border-paper-300 bg-paper-200/80 font-mono text-[10px] uppercase text-ink-600">
                     <tr>
-                      <td colSpan={5} className="px-4 py-8 text-center text-ink-500">
-                        No email events dispatched yet.
-                      </td>
+                      <th className="px-4 py-3">Timestamp</th>
+                      <th className="px-4 py-3">Event</th>
+                      <th className="px-4 py-3">Recipient</th>
+                      <th className="px-4 py-3">Subject</th>
+                      <th className="px-4 py-3">Delivery</th>
                     </tr>
-                  )}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-paper-200">
+                    {emailLogs.map((log) => (
+                      <tr key={log.id}>
+                        <td className="whitespace-nowrap px-4 py-3 font-mono text-[10px] text-ink-500">
+                          {new Date(log.created_at).toLocaleString()}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 font-mono text-[10px] font-bold text-forest-900">
+                          {log.event_type}
+                        </td>
+                        <td className="px-4 py-3 font-mono text-[11px]">{log.recipient_email}</td>
+                        <td className="px-4 py-3">
+                          <div className="font-semibold text-ink-900">{log.subject}</div>
+                          <div className="max-w-md truncate text-[11px] text-ink-500">
+                            {log.body_preview}
+                          </div>
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3">
+                          <span className="rounded bg-paper-200 px-2 py-0.5 font-mono text-[10px] font-semibold text-ink-800">
+                            {log.status.toUpperCase()} ({log.provider})
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                    {emailLogs.length === 0 && (
+                      <tr>
+                        <td colSpan={5} className="px-4 py-8 text-center text-ink-500">
+                          No email events dispatched yet.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         )}

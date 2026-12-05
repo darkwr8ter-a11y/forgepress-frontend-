@@ -41,6 +41,7 @@ export default function LoginPage() {
           email: email.trim(),
           password,
           options: {
+            emailRedirectTo: `${window.location.origin}/dashboard`,
             data: {
               full_name: fullName.trim() || email.split("@")[0],
               company_name: companyName.trim(),
